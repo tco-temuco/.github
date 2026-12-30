@@ -16,7 +16,7 @@ Reglas para operar la empresa y sus proyectos en GitHub con el plan gratuito (Gi
 | --- | --- | --- |
 | `.github` | Público | Perfil de la org, archivos de comunidad por defecto y este mapa operativo. |
 | `tco-temuco` | Privado | Producto propio `tco.` (guía ciudadana de Temuco). |
-| `plantilla-proyecto` | Privado (template) | Base para nuevos proyectos: `AGENTS.md`, CI, Dependabot y convenciones. |
+| `plantilla-proyecto` | Privado (template) | Base Astro + TypeScript + Bun: `AGENTS.md`, `docs/STACK.md`, CI, Dependabot y presupuesto de bundle. |
 | `cliente-<slug>` | Privado | Proyecto para un cliente específico. Se crea desde `plantilla-proyecto`. |
 
 Un repo nuevo solo se crea cuando tiene ciclo de vida propio (deploy o cron independiente, segundo producto o cliente nuevo).
@@ -27,7 +27,8 @@ Un repo nuevo solo se crea cuando tiene ciclo de vida propio (deploy o cron inde
 - CI en verde obligatorio en la práctica antes de mergear (`check`, `lint`, `test` y `audit` si aplica).
 - Todo cambio de comportamiento actualiza tests y documentación en el mismo PR.
 - Commits convencionales en inglés, sin attribution de IA.
-- Actions fijadas por SHA completo; la org solo permite GitHub-owned, verified y `pnpm/action-setup@*`.
+- Actions fijadas por SHA completo; la org solo permite GitHub-owned, verified, `pnpm/action-setup@*` y `oven-sh/setup-bun@*`.
+- Estándar técnico del equipo (stack, rendimiento, Bun/Astro/Svelte/Go/Rust, excepciones enterprise): `plantilla-proyecto/docs/STACK.md`.
 - Permisos de workflow por defecto: `read`, sin aprobar PRs automáticamente.
 - Secretos solo en el gestor del hosting o `.env` local; nunca en el repo. `.env.example` documenta solo nombres.
 
@@ -49,7 +50,7 @@ Un repo nuevo solo se crea cuando tiene ciclo de vida propio (deploy o cron inde
 
 ## Trabajo con IA
 
-- Cada repo tiene `AGENTS.md` en la raíz y reglas adicionales por carpeta cuando haga falta; `CLAUDE.md` apunta a `AGENTS.md`.
+- Cada repo tiene `AGENTS.md` en la raíz y reglas adicionales por carpeta cuando haga falta; `CLAUDE.md` apunta a `AGENTS.md`. El estándar de stack del equipo está en `plantilla-proyecto/docs/STACK.md` y se aplica antes de elegir framework o dependencias.
 - Este repo `.github/AGENTS.md` es el mapa de la organización para agentes.
 - Cada agente usa la sesión `gh` personal de su desarrollador; nunca se comparten tokens.
 - La persona que firma el PR responde por el código aunque lo haya generado una IA.

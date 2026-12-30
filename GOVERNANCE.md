@@ -23,21 +23,23 @@ Un repo nuevo solo se crea cuando tiene ciclo de vida propio (deploy o cron inde
 
 ## Reglas de trabajo
 
-- PRs pequeños, un objetivo por PR, squash merge y borrar la rama al integrar.
-- CI en verde obligatorio en la práctica antes de mergear (`check`, `lint`, `test` y `audit` si aplica).
+- **Estándar de organización:** se adopta [`octalitycl/standards`](https://github.com/octalitycl/standards) adaptado a `tco.` (ver `plantilla-proyecto/docs/adr/0002-estandares-organizacion.md`): flujo `dev`/`main` en repos desplegables, merge commits únicamente, `guard.yml`, Dependabot a `dev`, cobertura exigida en CI y skills repo-locales en `.claude/skills/`.
+- PRs pequeños, un objetivo por PR; **merge commits únicamente** (squash y rebase deshabilitados a nivel de repo) y borrar la rama al integrar.
+- CI en verde obligatorio en la práctica antes de mergear (`check`, `lint`, `test:coverage`, `build`, `verify:bundle`, `audit` y Gitleaks según el repo).
 - Todo cambio de comportamiento actualiza tests y documentación en el mismo PR.
-- Commits convencionales en inglés, sin attribution de IA.
-- Actions fijadas por SHA completo; la org solo permite actions GitHub-owned y la allowlist explícita (`oven-sh/setup-bun@*`, `pnpm/action-setup@*`), con `verified_allowed: false` para reducir superficie de ataque en la cadena de suministro. Si se conecta AWS/Amplify vía OIDC, sumar `aws-actions/*` a la allowlist.
+- Commits convencionales, sin `Co-authored-by` ni attribution de IA.
+- Actions fijadas por SHA completo; la org solo permite actions GitHub-owned y la allowlist explícita (`oven-sh/setup-bun@*`, `pnpm/action-setup@*`, `kentaro-m/auto-assign-action@*`), con `verified_allowed: false` para reducir superficie de ataque en la cadena de suministro. Si se conecta AWS/Amplify vía OIDC, sumar `aws-actions/*` a la allowlist.
 - Aprobación de workflows en forks externos configurada en `all_external_contributors`.
 - Criterio tecnológico e innovación (principios para dispositivos modestos, anti-inercia, libertad para tecnologías modernas estables en producción y excepciones enterprise): `plantilla-proyecto/docs/STACK.md`.
 - Permisos de workflow por defecto: `read`, sin aprobar PRs automáticamente.
-- Squash merge configurado con título y cuerpo del PR (`PR_TITLE` + `PR_BODY`) y borrado automático de ramas.
+- Merge commits configurados como único método de merge (`allow_merge_commit=true`, squash y rebase deshabilitados) y borrado automático de ramas. Tras promover `dev` -> `main`, recrear `dev` de inmediato (`git checkout -B dev origin/main && git push origin dev`).
 - Secretos solo en el gestor del hosting o `.env` local; nunca en el repo. `.env.example` documenta solo nombres. En despliegues cloud desde CI usar OIDC, nunca llaves estáticas de larga duración.
 
 ### Plan GitHub Free y mitigaciones
 
 - En repos **privados**, GitHub Free no permite rulesets ni branch protection. El control es CI en PR + revisión humana + solo owners con rol admin en los repos.
-- En `.github` **público** sí hay ruleset activo `protege-main`: exige PR, check obligatorio `validate`, bloquea borrado y force push de `main` y solo permite squash. Cuando el equipo fundador acepte las invitaciones, subir `required_approving_review_count` a `1` y activar `require_code_owner_review`.
+- En `.github` **público** sí hay ruleset activo `protege-main`: exige PR, check obligatorio `validate`, bloquea borrado y force push de `main` y solo permite **merge commit**. Cuando el equipo fundador acepte las invitaciones, subir `required_approving_review_count` a `1` y activar `require_code_owner_review`.
+- En repos privados desplegables, `.github/workflows/guard.yml` valida rama, título/commits convencionales, cuerpo del PR ≥ 20 caracteres, ausencia de `Co-authored-by` y audita que `main` lo haya mergeado el release owner (`sebitabravo`). Es control social posterior (no impide el click Merge), documentado en el `AGENTS.md` de cada proyecto.
 - **Code Security Configurations separadas:** `tco-privados-free` (`enforced` por defecto en privados: Dependency Graph + Dependabot alerts + Dependabot security updates) y `GitHub recommended` (por defecto en públicos, con secret scanning y push protection).
 - **Secret scanning gratuito en privados:** `plantilla-proyecto` incluye escaneo con Gitleaks (CLI MIT verificado por SHA256) en CI para suplir la ausencia de Secret Scanning nativo en privados Free.
 - **Immutable releases (`all`):** activado en toda la organización. Todo release automatizado debe seguir el flujo **Draft → subir assets/checksums → Publish**, ya que una vez publicado no se pueden modificar assets ni reutilizar el tag.

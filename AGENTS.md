@@ -13,7 +13,7 @@ Guía para personas y agentes de IA que trabajan en cualquier repositorio de la 
 ## Convenciones para agentes
 
 - Lee primero el `AGENTS.md` del repo y el de la carpeta donde vas a trabajar.
-- Stack por defecto (ver `plantilla-proyecto/docs/STACK.md`): TypeScript estricto; Astro estático sin JS de cliente por defecto o Svelte/SvelteKit para interacción; Bun como gestor/runtime; Go o Rust para API/CLI/núcleo; Vite+/Rspack/Turbopack/SWC y Oxc antes que Babel o Biome; escritorio GPUI/Tauri; proyectos Laravel en Laravel Rust (o Leptos/Actix). Sin JavaScript suelto ni Python en producto nuevo; excepciones enterprise documentadas.
+- **Criterio de tecnología (ver `plantilla-proyecto/docs/STACK.md`):** elegir el stack según la necesidad real del proyecto y pensando siempre en **dispositivos modestos**. Prohibido elegir React, SPAs pesadas, JavaScript sin tipos o tooling lento solo por inercia de IA. Las tecnologías de referencia (Astro, Svelte/SvelteKit, Bun, Go, Rust, Vite+/Oxc, Tauri/GPUI, etc.) son **ejemplos de partida, no una lista cerrada**: se promueve innovar con herramientas modernas y **estables para producción** respaldadas por documentación oficial, métricas y un ADR en `docs/adr/`. En proyectos de clientes con requisitos enterprise, el contrato manda y se documenta el contexto.
 - Usa tu propia sesión `gh` autenticada para leer o crear issues y PRs; nunca compartas tokens ni los escribas en archivos.
 - Antes de editar datos verificables (precios, horarios, eventos, locales), confirma la fuente oficial; no inventes datos.
 - Nunca subas secretos, `.env` reales ni datos personales. `.env.example` documenta solo nombres.

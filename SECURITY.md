@@ -23,6 +23,8 @@ Confirmaremos la recepción por correo y coordinaremos la corrección y divulgac
 
 - 2FA obligatoria en accesos a GitHub, hosting, DNS y base de datos.
 - Secretos solo en gestores de secretos; `.env` nunca se versiona.
-- Actions fijadas por SHA completo y restringidas a actions GitHub-owned o verified.
-- Dependabot, dependency graph, secret scanning y push protection activos por defecto en la organización.
+- Actions fijadas por SHA completo y restringidas a GitHub-owned y la allowlist explícita de la org (`verified_allowed: false`).
+- Despliegues desde CI a la nube mediante OIDC (sin llaves estáticas en GitHub Secrets).
+- Dependabot y dependency graph forzados en privados (`tco-privados-free`) más escaneo de secretos con Gitleaks en CI; secret scanning y push protection nativos activos en repos públicos.
+- Immutable releases activado a nivel de organización.
 - Sin datos personales en logs, métricas ni reportes agregados.

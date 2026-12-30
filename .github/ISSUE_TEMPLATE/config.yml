@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar vulnerabilidad de seguridad
+    url: https://github.com/tco-temuco/.github/blob/main/SECURITY.md
+    about: No abras un issue público; sigue nuestra política de divulgación responsable.
+  - name: Consultas generales o soporte
+    url: https://github.com/tco-temuco/.github/blob/main/SUPPORT.md
+    about: Acceso a repositorios, soporte y solicitudes de privacidad (Ley 21.719).

@@ -1,0 +1,35 @@
+name: Bug
+description: Reportar un error reproducible en un proyecto de tco.
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No incluyas datos personales, credenciales ni secretos. Para vulnerabilidades usa SECURITY.md.
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: Qué pasó
+      description: Comportamiento actual y comportamiento esperado.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Repo, commit, navegador o dispositivo, entorno.
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Logs o evidencia
+      render: shell

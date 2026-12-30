@@ -1,0 +1,30 @@
+name: Mejora
+description: Proponer una funcionalidad o cambio en un proyecto de tco.
+title: "feat: "
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema o necesidad
+      description: Qué situación concreta quieres resolver y para quién.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: Qué cambio propones y cómo se usaría.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: Cómo sabremos que está listo (incluye pruebas o evidencia esperada).
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas o riesgos
+      description: Opciones descartadas, impacto en datos, privacidad o migraciones.

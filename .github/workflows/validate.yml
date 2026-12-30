@@ -1,0 +1,76 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate community health files and YAML templates
+        run: |
+          set -euo pipefail
+
+          required=(
+            profile/README.md
+            profile/logo.png
+            AGENTS.md
+            CLAUDE.md
+            GOVERNANCE.md
+            CONTRIBUTING.md
+            CODE_OF_CONDUCT.md
+            SECURITY.md
+            SUPPORT.md
+            PULL_REQUEST_TEMPLATE.md
+            .github/CODEOWNERS
+            .github/ISSUE_TEMPLATE/config.yml
+            .github/ISSUE_TEMPLATE/bug_report.yml
+            .github/ISSUE_TEMPLATE/feature_request.yml
+          )
+
+          for f in "${required[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "Missing required file: $f" >&2
+              exit 1
+            fi
+          done
+
+          ruby -ryaml -e '
+            Dir.glob(".github/**/*.{yml,yaml}").sort.each do |file|
+              YAML.safe_load(File.read(file), permitted_classes: [], aliases: false)
+              puts "YAML OK: #{file}"
+            end
+          '
+
+          if grep -rnE '\[INSERT ' CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md; then
+            echo "Found unreplaced template placeholder" >&2
+            exit 1
+          fi
+
+          ruby -e '
+            Dir.glob("**/*.md").sort.each do |md|
+              dir = File.dirname(md)
+              File.read(md).scan(/\]\(\.\/([^)#]+)/) do |match|
+                rel = match[0]
+                target = File.expand_path(rel, dir)
+                unless File.exist?(target)
+                  abort "Broken relative link in #{md}: ./#{rel}"
+                end
+              end
+            end
+            puts "Relative Markdown links OK"
+          '

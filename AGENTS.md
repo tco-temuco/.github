@@ -17,7 +17,8 @@ Guía para personas y agentes de IA que trabajan en cualquier repositorio de la 
 - Usa tu propia sesión `gh` autenticada para leer o crear issues y PRs; nunca compartas tokens ni los escribas en archivos.
 - Antes de editar datos verificables (precios, horarios, eventos, locales), confirma la fuente oficial; no inventes datos.
 - Nunca subas secretos, `.env` reales ni datos personales. `.env.example` documenta solo nombres.
-- Acciones de GitHub fijadas por SHA completo; la org solo permite actions GitHub-owned o verified.
+- Acciones de GitHub fijadas por SHA completo; la org solo permite actions GitHub-owned y la allowlist explícita (`oven-sh/setup-bun@*`, `pnpm/action-setup@*`), sin creadores verificados genéricos.
+- Infraestructura agnóstica al proveedor (Cloudflare Pages/Workers, AWS Amplify u otro según presupuesto y arquitectura; sin acoplamiento a Vercel). Cuando haya CI de despliegue a la nube, usar OIDC en vez de llaves estáticas.
 - Commits convencionales (inglés) y PRs pequeños con descripción, cambios, pruebas ejecutadas y riesgos.
 - Todo cambio de comportamiento actualiza tests y documentación (`README.md`, `AGENTS.md` o `docs/`) en el mismo PR.
 - Cambios de esquema (en `tco-temuco`, hoy con pnpm): `src/db/schema.ts` → `pnpm db:generate` → revisar SQL en `drizzle/` → `pnpm db:migrate`; nunca `db:push` en producción.

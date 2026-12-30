@@ -27,17 +27,27 @@ Un repo nuevo solo se crea cuando tiene ciclo de vida propio (deploy o cron inde
 - CI en verde obligatorio en la práctica antes de mergear (`check`, `lint`, `test` y `audit` si aplica).
 - Todo cambio de comportamiento actualiza tests y documentación en el mismo PR.
 - Commits convencionales en inglés, sin attribution de IA.
-- Actions fijadas por SHA completo; la org solo permite GitHub-owned, verified, `pnpm/action-setup@*` y `oven-sh/setup-bun@*`.
+- Actions fijadas por SHA completo; la org solo permite actions GitHub-owned y la allowlist explícita (`oven-sh/setup-bun@*`, `pnpm/action-setup@*`), con `verified_allowed: false` para reducir superficie de ataque en la cadena de suministro. Si se conecta AWS/Amplify vía OIDC, sumar `aws-actions/*` a la allowlist.
+- Aprobación de workflows en forks externos configurada en `all_external_contributors`.
 - Estándar técnico del equipo (stack, rendimiento, Bun/Astro/Svelte/Go/Rust, excepciones enterprise): `plantilla-proyecto/docs/STACK.md`.
 - Permisos de workflow por defecto: `read`, sin aprobar PRs automáticamente.
-- Secretos solo en el gestor del hosting o `.env` local; nunca en el repo. `.env.example` documenta solo nombres.
+- Squash merge configurado con título y cuerpo del PR (`PR_TITLE` + `PR_BODY`) y borrado automático de ramas.
+- Secretos solo en el gestor del hosting o `.env` local; nunca en el repo. `.env.example` documenta solo nombres. En despliegues cloud desde CI usar OIDC, nunca llaves estáticas de larga duración.
 
-### Plan GitHub Free
+### Plan GitHub Free y mitigaciones
 
 - En repos **privados**, GitHub Free no permite rulesets ni branch protection. El control es CI en PR + revisión humana + solo owners con rol admin en los repos.
-- En `.github` **público** sí hay ruleset activo `protege-main`: exige PR, bloquea borrado y force push de `main`.
-- `plantilla-proyecto` tiene alertas de Dependabot y security updates activos. Secret scanning/push protection no está disponible en privados Free.
-- Immutable releases está activado a nivel de organización.
+- En `.github` **público** sí hay ruleset activo `protege-main`: exige PR, bloquea borrado y force push de `main` y solo permite squash. Cuando el equipo fundador acepte las invitaciones, subir `required_approving_review_count` a `1`, activar `require_code_owner_review` y exigir el check `validate`.
+- **Code Security Configurations separadas:** `tco-privados-free` (`enforced` por defecto en privados: Dependency Graph + Dependabot alerts + Dependabot security updates) y `GitHub recommended` (por defecto en públicos, con secret scanning y push protection).
+- **Secret scanning gratuito en privados:** `plantilla-proyecto` incluye escaneo con Gitleaks (CLI MIT verificado por SHA256) en CI para suplir la ausencia de Secret Scanning nativo en privados Free.
+- **Immutable releases (`all`):** activado en toda la organización. Todo release automatizado debe seguir el flujo **Draft → subir assets/checksums → Publish**, ya que una vez publicado no se pueden modificar assets ni reutilizar el tag.
+- **Cuota de CI (2.000 min/mes en privados):** usar `concurrency` con `cancel-in-progress: true`, `cooldown` en Dependabot y agrupar actualizaciones menores/parche.
+
+### Hosting y sostenibilidad financiera
+
+- Infraestructura **agnóstica al proveedor** (sin acoplamiento por defecto a Vercel).
+- Priorizar opciones de costo predecible a largo plazo según el tipo de proyecto: Cloudflare Pages/Workers para sitios Astro estáticos o SSR liviano, o AWS Amplify / AWS con **OIDC** y alertas de presupuesto (**AWS Budgets**) desde el día 1.
+- Evaluar programas para startups/estudiantes (AWS Activate, GitHub for Startups) cuando se formalice la empresa.
 
 ## Incorporar un proyecto de cliente
 

@@ -15,7 +15,7 @@ Estas reglas aplican a todos los repositorios de la organización `tco-temuco`.
 
 - Formato convencional en inglés: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
 - Sin attribution de IA ni trailers automáticos.
-- Un commit final limpio por PR (squash).
+- Un commit final limpio por PR (squash usando el título y cuerpo del PR).
 
 ## Reglas técnicas
 
@@ -23,7 +23,7 @@ Estas reglas aplican a todos los repositorios de la organización `tco-temuco`.
 - **Tests:** todo arreglo lleva un test que falle sin él. Los tests no dependen de la fecha, red ni precios que cambian.
 - **Datos reales:** nunca inventar precios, horarios, locales o eventos; citar la fuente y fecha de revisión.
 - **Migraciones:** `src/db/schema.ts` → `pnpm db:generate` → revisar SQL en `drizzle/` → commit → `pnpm db:migrate` antes de desplegar. Cambios aditivos; nunca `db:push` en producción.
-- **Acciones de GitHub:** fijadas por SHA completo y solo GitHub-owned o verified.
+- **Acciones de GitHub:** fijadas por SHA completo; solo actions GitHub-owned y la allowlist explícita de la org (`oven-sh/setup-bun@*`, `pnpm/action-setup@*`).
 - **Secretos:** nunca en el repo. Usa `.env` local o el gestor de secretos del hosting; `.env.example` solo documenta nombres.
 - **Privacidad:** sin datos personales en métricas ni texto libre; Ley 21.719 y umbral `k >= 3` en agregados.
 - **Dependencias:** usar el gestor y lockfile del repo (Bun por defecto en proyectos nuevos: `bun ci` y `bun.lock`; `tco-temuco` hoy usa pnpm). No agregar dependencias sin justificar en el PR ni mezclar lockfiles.

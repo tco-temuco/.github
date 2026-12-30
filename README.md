@@ -10,5 +10,6 @@ Contiene:
 - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`: archivos de comunidad por defecto para todos los repositorios que no definan los suyos.
 - `PULL_REQUEST_TEMPLATE.md` y `.github/ISSUE_TEMPLATE/` (incluyendo `config.yml`): plantillas por defecto de PR e issues.
 - `.github/CODEOWNERS` y `.github/workflows/validate.yml`: revisión del equipo `core` y validación automática en CI.
+- Reglas de flujo adaptadas de [`octalitycl/standards`](https://github.com/octalitycl/standards): `main`/`dev`, merge commits únicamente, `guard.yml`, Dependabot a `dev`, cobertura exigida y skills repo-locales (implementadas en `plantilla-proyecto`).
 
 No contiene código de producto ni secretos.

@@ -8,14 +8,15 @@
 
 ## Cómo se probó
 
-- [ ] Check, lint y tests del repo en verde (según su stack: `bun` en proyectos nuevos, `pnpm` en `tco-temuco`)
+- [ ] Check, lint, tests/cobertura y build del repo en verde (según su stack: `bun` en proyectos nuevos, `pnpm` en `tco-temuco`)
 - [ ] Verificación manual (describe si aplica)
 
 ## Checklist
 
+- [ ] Título en formato `type(scope): descripción` (Conventional Commits)
 - [ ] Tests agregados o actualizados (fallan sin el cambio)
-- [ ] Documentación o `AGENTS.md` actualizados si cambian reglas, comandos o comportamiento
+- [ ] Documentación, `AGENTS.md` o ADR actualizados si cambian reglas, comandos, stack o comportamiento
 - [ ] Migraciones revisadas en `drizzle/` y aplicadas antes de desplegar (si aplica)
-- [ ] Sin secretos, datos personales ni datos inventados
-- [ ] Sin attribution de IA en commits
+- [ ] Sin secretos, credenciales, datos personales ni datos inventados
+- [ ] Sin `Co-authored-by`, `[AI]` ni attribution de IA en commits
 - [ ] Capturas o evidencia visual si cambia la UI

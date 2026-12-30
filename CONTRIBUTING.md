@@ -7,7 +7,7 @@ Estas reglas aplican a todos los repositorios de la organización `tco-temuco`.
 1. **Issue primero (cuando aplique):** describe el problema o cambio esperado con contexto reproducible.
 2. **Rama corta desde `main`:** `feat/<tema>`, `fix/<tema>`, `docs/<tema>` o `chore/<tema>`.
 3. **PR pequeño:** un objetivo por PR; incluye qué cambió, por qué, pruebas ejecutadas y riesgos.
-4. **CI en verde:** `pnpm check`, `pnpm lint`, `pnpm test` (y `pnpm audit --prod --audit-level=high` cuando el repo lo defina).
+4. **CI en verde:** los comandos del repo según su stack (`bun run check`, `bun run lint`, `bun test` en proyectos nuevos con Bun; `pnpm check`, `pnpm lint`, `pnpm test` en `tco-temuco`). El audit se define en cada repo.
 5. **Revisión:** al menos otra persona (o un agente revisor) revisa antes de integrar. Quien firma el PR asume la responsabilidad del código, aunque lo haya generado una IA.
 6. **Integración:** squash merge y eliminar la rama.
 
@@ -26,7 +26,7 @@ Estas reglas aplican a todos los repositorios de la organización `tco-temuco`.
 - **Acciones de GitHub:** fijadas por SHA completo y solo GitHub-owned o verified.
 - **Secretos:** nunca en el repo. Usa `.env` local o el gestor de secretos del hosting; `.env.example` solo documenta nombres.
 - **Privacidad:** sin datos personales en métricas ni texto libre; Ley 21.719 y umbral `k >= 3` en agregados.
-- **Dependencias:** instalar con `pnpm install` y lockfile versionado; no agregar dependencias sin justificar en el PR.
+- **Dependencias:** usar el gestor y lockfile del repo (Bun por defecto en proyectos nuevos: `bun ci` y `bun.lock`; `tco-temuco` hoy usa pnpm). No agregar dependencias sin justificar en el PR ni mezclar lockfiles.
 
 ## Comportamiento
 

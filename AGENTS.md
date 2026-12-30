@@ -8,18 +8,19 @@ Guía para personas y agentes de IA que trabajan en cualquier repositorio de la 
 | --- | --- | --- |
 | `.github` | Público | Perfil de la org, archivos de comunidad por defecto y este mapa. Sin código de producto ni secretos. |
 | `tco-temuco` | Privado | Producto propio: guía ciudadana de Temuco (`tco.`). App Astro SSR + PostgreSQL/Drizzle, panel PYME y resumen municipal. |
-| `plantilla-proyecto` | Privado (template) | Esqueleto base para nuevos proyectos: `AGENTS.md`, CI, Dependabot y convenciones. |
+| `plantilla-proyecto` | Privado (template) | Base Astro + TypeScript + Bun para nuevos proyectos: `AGENTS.md`, `docs/STACK.md`, CI, Dependabot y presupuesto de bundle. |
 
 ## Convenciones para agentes
 
 - Lee primero el `AGENTS.md` del repo y el de la carpeta donde vas a trabajar.
+- Stack por defecto (ver `plantilla-proyecto/docs/STACK.md`): TypeScript estricto; Astro estático sin JS de cliente por defecto o Svelte/SvelteKit para interacción; Bun como gestor/runtime; Go o Rust para API/CLI/núcleo; Vite+/Rspack/Turbopack/SWC y Oxc antes que Babel o Biome; escritorio GPUI/Tauri; proyectos Laravel en Laravel Rust (o Leptos/Actix). Sin JavaScript suelto ni Python en producto nuevo; excepciones enterprise documentadas.
 - Usa tu propia sesión `gh` autenticada para leer o crear issues y PRs; nunca compartas tokens ni los escribas en archivos.
 - Antes de editar datos verificables (precios, horarios, eventos, locales), confirma la fuente oficial; no inventes datos.
 - Nunca subas secretos, `.env` reales ni datos personales. `.env.example` documenta solo nombres.
 - Acciones de GitHub fijadas por SHA completo; la org solo permite actions GitHub-owned o verified.
 - Commits convencionales (inglés) y PRs pequeños con descripción, cambios, pruebas ejecutadas y riesgos.
 - Todo cambio de comportamiento actualiza tests y documentación (`README.md`, `AGENTS.md` o `docs/`) en el mismo PR.
-- Cambios de esquema: `src/db/schema.ts` → `pnpm db:generate` → revisar SQL en `drizzle/` → `pnpm db:migrate`; nunca `db:push` en producción.
+- Cambios de esquema (en `tco-temuco`, hoy con pnpm): `src/db/schema.ts` → `pnpm db:generate` → revisar SQL en `drizzle/` → `pnpm db:migrate`; nunca `db:push` en producción.
 
 ## Privacidad y cumplimiento
 

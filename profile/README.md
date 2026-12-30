@@ -12,7 +12,7 @@ Organización del equipo **tco.** Construimos productos de datos abiertos, tecno
 
 - **`tco-temuco`** *(privado)* — Guía ciudadana de panoramas, eventos y comida real en Temuco, con panel PYME y resumen municipal agregado.
   - Sitio: [tco-temuco.vercel.app](https://tco-temuco.vercel.app)
-- **`plantilla-proyecto`** *(privado, template)* — Base para nuevos proyectos: `AGENTS.md`, CI con pnpm, Dependabot y Actions fijadas por SHA.
+- **`plantilla-proyecto`** *(privado, template)* — Base Astro + TypeScript + Bun para nuevos proyectos: `AGENTS.md`, estándar de stack en `docs/STACK.md`, CI y presupuesto de bundle.
 
 ## Cómo trabajamos
 

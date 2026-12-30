@@ -8,9 +8,7 @@
 
 ## Cómo se probó
 
-- [ ] `pnpm check`
-- [ ] `pnpm lint`
-- [ ] `pnpm test`
+- [ ] Check, lint y tests del repo en verde (según su stack: `bun` en proyectos nuevos, `pnpm` en `tco-temuco`)
 - [ ] Verificación manual (describe si aplica)
 
 ## Checklist

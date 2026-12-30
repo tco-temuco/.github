@@ -15,7 +15,7 @@ Construimos productos de datos abiertos, tecnología cívica y soluciones digita
 
 ## Cómo trabajamos
 
-- **Rendimiento y sobriedad:** Astro estático con 0 kB de JS por defecto, Svelte/SvelteKit para interacción, Bun, Go y Rust según el caso.
+- **Rendimiento e innovación práctica:** elegimos tecnología según la necesidad real pensando en dispositivos modestos — sin inercia de frameworks pesados y abiertos a herramientas modernas estables para producción (Astro, Svelte, Bun, Go, Rust y lo mejor que surja con evidencia).
 - **Datos reales y privacidad por diseño:** toda cifra cita fuente y fecha; cumplimiento Ley 21.719 sin datos personales en métricas.
 - **Ingeniería verificable:** PRs pequeños, CI en verde, GitHub Actions fijadas por SHA completo, releases inmutables y trabajo asistido por IA bajo `AGENTS.md`.
 - **Infraestructura sostenible:** arquitectura agnóstica al proveedor de hosting, pensada para operar a bajo costo y largo plazo.

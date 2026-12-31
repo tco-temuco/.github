@@ -44,6 +44,14 @@ En Vercel Hobby (gratis) solo el owner del team es member; Vercel bloquea deploy
 - **Privacidad:** sin datos personales en métricas ni texto libre; Ley 21.719 y umbral `k >= 3` en agregados.
 - **Dependencias:** gestor y lockfile del repo (Bun por defecto en proyectos nuevos: `bun ci` y `bun.lock`; `tco-temuco` hoy usa pnpm). No mezclar lockfiles. Dependabot apunta a `dev`.
 
+## Roles, permisos y propuestas de `lectores`
+
+- **Owners (`sebitabravo`, `franbuilds`):** únicos con admin/write y únicos que mergean PRs a `dev`/`main`.
+- **Equipo `lectores` (`BorBP`, `noagame`):** solo **read** en repos internos. No pueden pushear al upstream, crear ramas ahí, mergear PRs, borrar ramas ni modificar workflows.
+- **Cómo proponen cambios:** fork privado del repo (habilitado en la org), rama `feat/*` en su fork, commits Conventional y PR contra `dev` (o `main` en repos sin deploy) del upstream. El PR corre CI/guard y requiere revisión y merge de un owner.
+- En repos privados Free no hay ruleset nativo: la protección real es **no otorgar write** más la revisión de owners y `guard.yml`. Nunca agregar a `lectores` con permiso write.
+- Los repos de clientes no se comparten con `lectores`.
+
 ## Comportamiento
 
 Al participar aplica el [Código de Conducta](./CODE_OF_CONDUCT.md). Para vulnerabilidades usa [SECURITY.md](./SECURITY.md), nunca un issue público.

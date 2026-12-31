@@ -4,10 +4,13 @@ Reglas para operar la empresa y sus proyectos en GitHub con el plan gratuito (Gi
 
 ## Roles y permisos
 
-- **Owners:** `sebitabravo` y `franbuilds` (dos owners para continuidad).
-- **Equipo `core`:** fundadores con permiso write en `plantilla-proyecto` y `.github`.
-- **Permiso base de la org:** `none`. Cada repo privado se comparte solo con el equipo o miembros asignados.
-- **Repos de clientes:** privados, un repo por cliente (`cliente-<slug>`), acceso limitado al equipo asignado. Nunca compartir un repo entre clientes.
+- **Owners:** `sebitabravo` y `franbuilds` (dos owners para continuidad). Son los únicos con permisos de administración y los únicos que mergean cambios a `main`/`dev`.
+- **Equipo `core` (write):** solo los owners (`sebitabravo`, `franbuilds`). Tiene permiso write en `plantilla-proyecto` y `.github`.
+- **Equipo `lectores` (solo lectura):** `BorBP` y `noagame` (más los owners como maintainers del team). Permiso **pull/read** únicamente en repos internos (`plantilla-proyecto`, `.github`); **sin write, sin merge, sin ramas en el upstream**. Proponen cambios desde un **fork privado + Pull Request**, que los owners revisan y mergean.
+- **Permiso base de la org:** `none`. Cada repo privado se comparte solo con el equipo o miembros asignados; un miembro sin team no ve repos privados.
+- **Repos de clientes:** privados, un repo por cliente (`cliente-<slug>`), acceso limitado al equipo asignado. **Nunca** se agregan a `lectores` ni comparten entre clientes.
+- **Repos futuros internos:** privados por defecto; añadir a `lectores` solo con permiso **pull** si el equipo debe verlos. Nunca dar write a quien no sea owner.
+- **Fork privado:** habilitado (`members_can_fork_private_repositories: true`) para que `lectores` puedan proponer cambios por fork + PR sin escribir en el repo upstream. `members_can_create_repositories`, delete repos, cambiar visibilidad y crear teams están deshabilitados para miembros.
 - **2FA:** obligatoria para todos los miembros de la organización.
 
 ## Repositorios

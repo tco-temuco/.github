@@ -6,7 +6,7 @@ Reglas para operar la empresa y sus proyectos en GitHub con el plan gratuito (Gi
 
 - **Owners:** `sebitabravo` y `franbuilds` (dos owners para continuidad). Son los únicos con permisos de administración y los únicos que mergean cambios a `main`/`dev`.
 - **Equipo `core` (write):** solo los owners (`sebitabravo`, `franbuilds`). Tiene permiso write en `plantilla-proyecto` y `.github`.
-- **Equipo `colaboradores` (solo lectura en upstream):** `BorBP` y `noagame` (más los owners como maintainers del team). Permiso **pull/read** únicamente en repos internos (`plantilla-proyecto`, `.github`); **sin write, sin merge, sin ramas en el upstream**. Pueden programar y proponer cambios desde un **fork privado + Pull Request**, que los owners revisan y mergean.
+- **Equipo `colaboradores` (solo lectura en upstream):** `BorBP` y `noagame`. Permiso **pull/read** únicamente en repos internos (`plantilla-proyecto`, `.github`); **sin write, sin merge, sin ramas en el upstream**. Pueden programar y proponer cambios desde un **fork privado + Pull Request**, que los owners revisan y mergean.
 - **Permiso base de la org:** `none`. Cada repo privado se comparte solo con el equipo o miembros asignados; un miembro sin team no ve repos privados.
 - **Repos de clientes:** privados, un repo por cliente (`cliente-<slug>`), acceso limitado al equipo asignado. **Nunca** se agregan a `colaboradores` ni comparten entre clientes.
 - **Repos futuros internos:** privados por defecto; añadir a `colaboradores` solo con permiso **pull** si el equipo debe verlos. Nunca dar write a quien no sea owner.

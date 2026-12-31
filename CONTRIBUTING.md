@@ -44,13 +44,33 @@ En Vercel Hobby (gratis) solo el owner del team es member; Vercel bloquea deploy
 - **Privacidad:** sin datos personales en métricas ni texto libre; Ley 21.719 y umbral `k >= 3` en agregados.
 - **Dependencias:** gestor y lockfile del repo (Bun por defecto en proyectos nuevos: `bun ci` y `bun.lock`; `tco-temuco` hoy usa pnpm). No mezclar lockfiles. Dependabot apunta a `dev`.
 
-## Roles, permisos y propuestas de `lectores`
+## Roles, permisos y aportes de `colaboradores`
 
 - **Owners (`sebitabravo`, `franbuilds`):** únicos con admin/write y únicos que mergean PRs a `dev`/`main`.
-- **Equipo `lectores` (`BorBP`, `noagame`):** solo **read** en repos internos. No pueden pushear al upstream, crear ramas ahí, mergear PRs, borrar ramas ni modificar workflows.
-- **Cómo proponen cambios:** fork privado del repo (habilitado en la org), rama `feat/*` en su fork, commits Conventional y PR contra `dev` (o `main` en repos sin deploy) del upstream. El PR corre CI/guard y requiere revisión y merge de un owner.
-- En repos privados Free no hay ruleset nativo: la protección real es **no otorgar write** más la revisión de owners y `guard.yml`. Nunca agregar a `lectores` con permiso write.
-- Los repos de clientes no se comparten con `lectores`.
+- **Equipo `colaboradores` (`BorBP`, `noagame`):** solo **read** en repos internos. Pueden programar en su propio fork, pero no pushear al upstream, crear ramas ahí, mergear PRs, borrar ramas ni modificar workflows.
+- En repos privados Free no hay ruleset nativo: la protección real es **no otorgar write** más la revisión de owners y `guard.yml`. Nunca agregar a `colaboradores` con permiso write.
+- Los repos de clientes no se comparten con `colaboradores`.
+
+### Flujo intuitivo para programar como colaborador (fork + PR)
+
+1. **Fork privado:** en GitHub abre el repo y pulsa **Fork**, o:
+   ```bash
+   gh repo fork tco-temuco/plantilla-proyecto --clone
+   cd plantilla-proyecto
+   ```
+2. **Rama nueva desde `dev`:** `git checkout dev && git pull origin dev && git checkout -b feat/mi-aporte`.
+3. **Instala y programa:** `bun install && bun run hooks:install`; haz tu cambio y corre la verificación local (`bun run check`, `bun run lint`, `bun run test:coverage`, `bun run build`, `bun run verify:bundle`).
+4. **Commit y push a tu fork:** commits Conventional, sin `Co-authored-by`; `git push -u origin feat/mi-aporte`.
+5. **Abre el PR al upstream:**
+   ```bash
+   gh pr create --repo tco-temuco/plantilla-proyecto --base dev --head <tu-usuario>:feat/mi-aporte \
+     --title "feat(scope): descripcion" --body "Que cambia, por que y como se probo"
+   ```
+   También puedes usar el botón **Contribute → Open pull request** en GitHub.
+6. **Revisión y merge:** CI/guard corren sobre el PR. Un owner revisa, comenta y mergea con **Create a merge commit** (solo owners pueden mergear). El PR de fork no recibe secretos ni permisos de escritura.
+7. **Actualiza tu fork:** en GitHub **Sync fork**, o `git fetch upstream && git checkout dev && git merge --ff-only upstream/dev && git push`.
+
+Si tu fork no aparece como opción, revisa que la org tenga habilitado fork privado y que tengas acceso de lectura al repo (`colaboradores`).
 
 ## Comportamiento
 
